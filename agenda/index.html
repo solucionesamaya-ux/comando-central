@@ -35,7 +35,11 @@
 </style>
 </head>
 <body>
-<main><div class="tarjeta"><p class="sub">Esta página se mudó a <a href="https://ricardo-porras.github.io/agenda/">https://ricardo-porras.github.io/agenda/</a></p></div></main>
-<script>location.replace('https://ricardo-porras.github.io/agenda/' + location.search);</script>
+<main><div class="tarjeta"><p class="sub">Esta página se mudó a <a href="https://ricardo-porras.github.io/agenda/">https://ricardo-porras.github.io/agenda/</a></p><a class="btn gris" href="https://script.google.com/a/macros/hyaabogadosasociados.com/s/AKfycbwvrjdt6MoR3uEzTJml5YVx45tdpscAiOuZhP_0La55so8x5Ibmj3wqpgEB-XNjKnfz/exec?v=vistamovil">Abrir la app directamente</a></div></main>
+<script>
+  /* App ya instalada desde esta dirección: entra directo a Apps Script (fuera del alcance del manifiesto el sitio nuevo no la reconoce como instalada) */
+  var instalada = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  location.replace(instalada ? 'https://script.google.com/a/macros/hyaabogadosasociados.com/s/AKfycbwvrjdt6MoR3uEzTJml5YVx45tdpscAiOuZhP_0La55so8x5Ibmj3wqpgEB-XNjKnfz/exec?v=vistamovil' : 'https://ricardo-porras.github.io/agenda/' + location.search + location.hash);
+</script>
 </body>
 </html>
